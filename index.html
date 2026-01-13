@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #f2f4f7;
+        font-family: Arial, sans-serif;
+        color: #2c2c2c;
+      }
+
+      /* KIN Brand */
+      .kin-text {
+        color: #c62828;
+        font-family: "Arial Black", Arial, sans-serif;
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 420px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h2 {
+        margin-top: 0;
+        font-size: 22px;
+        text-align: center;
+        color: #222;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #c62828;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        background: #c62828;
+        color: #fff;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      button:hover {
+        background: #b71c1c;
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 10px;
+        display: none;
+        text-align: center;
+      }
+
+      .result span {
+        font-size: 26px;
+        font-weight: bold;
+      }
+
+      .underweight {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+
+      .normal {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      .overweight {
+        background: #fff3e0;
+        color: #ef6c00;
+      }
+
+      .obese {
+        background: #ffebee;
+        color: #c62828;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <h2>BMI Calculator</h2>
+        <div class="subtitle">
+          <span class="kin-text">KIN</span> Blood Health Tool
+        </div>
+
+        <div class="form-group">
+          <label>উচ্চতা (সেন্টিমিটার)</label>
+          <input type="number" id="height" placeholder="যেমন: 170" />
+        </div>
+
+        <div class="form-group">
+          <label>ওজন (কেজি)</label>
+          <input type="number" id="weight" placeholder="যেমন: 65" />
+        </div>
+
+        <button onclick="calculateBMI()">BMI হিসাব করুন</button>
+
+        <div id="result" class="result">
+          <p>আপনার BMI</p>
+          <span id="bmiValue"></span>
+          <p id="bmiStatus"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function calculateBMI() {
+        let height = document.getElementById("height").value;
+        let weight = document.getElementById("weight").value;
+
+        if (height === "" || weight === "" || height <= 0 || weight <= 0) {
+          alert("সঠিক উচ্চতা ও ওজন দিন");
+          return;
+        }
+
+        height = height / 100;
+        let bmi = (weight / (height * height)).toFixed(1);
+
+        let resultBox = document.getElementById("result");
+        let bmiValue = document.getElementById("bmiValue");
+        let bmiStatus = document.getElementById("bmiStatus");
+
+        bmiValue.innerText = bmi;
+
+        resultBox.className = "result";
+        resultBox.style.display = "block";
+
+        if (bmi < 18.5) {
+          resultBox.classList.add("underweight");
+          bmiStatus.innerText = "আপনি কম ওজনের (Underweight)";
+        } else if (bmi < 25) {
+          resultBox.classList.add("normal");
+          bmiStatus.innerText = "আপনি স্বাভাবিক ওজনের (Normal)";
+        } else if (bmi < 30) {
+          resultBox.classList.add("overweight");
+          bmiStatus.innerText = "আপনি অতিরিক্ত ওজনের (Overweight)";
+        } else {
+          resultBox.classList.add("obese");
+          bmiStatus.innerText = "আপনি স্থূলকায় (Obese)";
+        }
+      }
+    </script>
+  </body>
+</html>
